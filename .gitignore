@@ -1,0 +1,73 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### 操作系统 ###
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
+### 日志与 JVM 运行时 ###
+logs/
+*.log
+*.pid
+hs_err_pid*
+replay_pid*
+*.hprof
+
+### 本地环境配置（含账号密码，禁止提交）###
+.env
+.env.*
+!.env.example
+application-local.*
+application-*-local.*
+
+### 编译产物 ###
+*.class
+/out/
+/bin/
+
+### 临时文件 ###
+*.tmp
+*.bak
+*.swp
+*.swo
+.~*
+
+### Office 临时锁文件 ###
+~$*
+
+### 上传/导出文件 ###
+/upload/
+/uploads/
