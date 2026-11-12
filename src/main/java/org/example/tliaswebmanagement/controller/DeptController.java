@@ -43,4 +43,13 @@ public class DeptController {
         deptService.addDept(dept);
         return Result.success();
     }
+
+    /**
+     * 根据ID查询
+     */
+    @GetMapping("/depts/{id}")
+    public Result findById(@PathVariable Integer id) {
+        Dept dept = deptService.findById(id);
+        return Result.success(dept);
+    }
 }

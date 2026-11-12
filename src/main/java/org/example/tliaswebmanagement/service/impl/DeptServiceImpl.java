@@ -33,4 +33,9 @@ public class DeptServiceImpl implements DeptService {
         //保存部门
         deptMapper.addDept(dept);
     }
+
+    @Override
+    public Dept findById(Integer id) {
+        return deptMapper.findById(id);
+    }
 }

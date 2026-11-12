@@ -27,4 +27,10 @@ public interface DeptMapper {
      */
     @Insert("insert into dept(name, create_time, update_time) values (#{name}, #{createTime}, #{updateTime})")
     void addDept(Dept dept);
+
+    /**
+     *根据ID查询部门
+     */
+    @Select("select * from dept where id = #{id}")
+    Dept findById(Integer id);
 }

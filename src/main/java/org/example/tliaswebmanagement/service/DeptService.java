@@ -19,4 +19,9 @@ public interface DeptService {
      *添加部门
      */
     void addDept(Dept dept);
+
+    /**
+     *根据ID查询部门
+     */
+    Dept findById(Integer id);
 }
