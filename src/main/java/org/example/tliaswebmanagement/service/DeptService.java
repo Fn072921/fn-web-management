@@ -14,4 +14,9 @@ public interface DeptService {
      * 删除部门
      */
     public void deleteById(Integer id);
+
+    /**
+     *添加部门
+     */
+    void addDept(Dept dept);
 }
