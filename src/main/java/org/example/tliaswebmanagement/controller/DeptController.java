@@ -11,6 +11,7 @@ import java.util.List;
 /**
  * 部门管理控制器
  */
+@RequestMapping("/depts")
 @RestController
 public class DeptController {
 
@@ -20,7 +21,7 @@ public class DeptController {
     /**
      * 查询部门列表
      */
-    @GetMapping("/depts")
+    @GetMapping
     public Result list() {
         List<Dept> deptList = deptService.findAll();
         return Result.success(deptList);
@@ -29,7 +30,7 @@ public class DeptController {
     /**
      * 删除部门
      */
-    @DeleteMapping("/depts")
+    @DeleteMapping
     public Result delete(Integer id) {
         deptService.deleteById(id);
         return Result.success();
@@ -38,7 +39,7 @@ public class DeptController {
     /**
      * 添加部门
      */
-    @PostMapping("/depts")
+    @PostMapping
     public Result add(@RequestBody Dept dept) {
         deptService.addDept(dept);
         return Result.success();
@@ -47,7 +48,7 @@ public class DeptController {
     /**
      * 根据ID查询
      */
-    @GetMapping("/depts/{id}")
+    @GetMapping("/{id}")
     public Result findById(@PathVariable Integer id) {
         Dept dept = deptService.findById(id);
         return Result.success(dept);
@@ -56,7 +57,7 @@ public class DeptController {
     /**
      * 修改部门
      */
-    @PutMapping("/depts")
+    @PutMapping
     public Result update(@RequestBody Dept dept) {
         deptService.update(dept);
         return Result.success();
