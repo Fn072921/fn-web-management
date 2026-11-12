@@ -38,4 +38,11 @@ public class DeptServiceImpl implements DeptService {
     public Dept findById(Integer id) {
         return deptMapper.findById(id);
     }
+
+    @Override
+    public void update(Dept dept) {
+        //补全基础属性
+        dept.setUpdateTime(LocalDateTime.now());
+        deptMapper.update(dept);
+    }
 }

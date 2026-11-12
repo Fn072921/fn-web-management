@@ -52,4 +52,13 @@ public class DeptController {
         Dept dept = deptService.findById(id);
         return Result.success(dept);
     }
+
+    /**
+     * 修改部门
+     */
+    @PutMapping("/depts")
+    public Result update(@RequestBody Dept dept) {
+        deptService.update(dept);
+        return Result.success();
+    }
 }

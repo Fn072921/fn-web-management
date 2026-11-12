@@ -1,9 +1,6 @@
 package org.example.tliaswebmanagement.mapper;
 
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 import org.example.tliaswebmanagement.pojo.Dept;
 
 import java.util.List;
@@ -33,4 +30,10 @@ public interface DeptMapper {
      */
     @Select("select * from dept where id = #{id}")
     Dept findById(Integer id);
+
+    /**
+     *修改部门
+     */
+    @Update("update dept set update_time = #{updateTime}, name = #{name} where id = #{id}")
+    void update(Dept dept);
 }
