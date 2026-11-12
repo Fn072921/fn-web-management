@@ -9,4 +9,9 @@ public interface DeptService {
      * 查询所有部门
      */
     public List<Dept> findAll();
+
+    /**
+     * 删除部门
+     */
+    public void deleteById(Integer id);
 }

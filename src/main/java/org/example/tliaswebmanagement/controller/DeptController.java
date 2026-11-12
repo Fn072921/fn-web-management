@@ -4,6 +4,7 @@ import org.example.tliaswebmanagement.pojo.Dept;
 import org.example.tliaswebmanagement.pojo.Result;
 import org.example.tliaswebmanagement.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,5 +26,14 @@ public class DeptController {
     public Result list() {
         List<Dept> deptList = deptService.findAll();
         return Result.success(deptList);
+    }
+
+    /**
+     * 删除部门
+     */
+    @DeleteMapping("/depts")
+    public Result delete(Integer id) {
+        deptService.deleteById(id);
+        return Result.success();
     }
 }

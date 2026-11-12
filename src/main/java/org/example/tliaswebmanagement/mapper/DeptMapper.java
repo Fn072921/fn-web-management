@@ -1,5 +1,6 @@
 package org.example.tliaswebmanagement.mapper;
 
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.example.tliaswebmanagement.pojo.Dept;
@@ -13,4 +14,10 @@ public interface DeptMapper {
      */
     @Select("select * from dept")
     public List<Dept> findAll();
+
+    /**
+     *删除部门
+     */
+    @Delete("delete from dept where id = #{id}")
+    public void deleteById(Integer id);
 }
