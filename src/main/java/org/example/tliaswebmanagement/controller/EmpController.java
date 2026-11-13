@@ -2,6 +2,7 @@ package org.example.tliaswebmanagement.controller;
 
 import com.github.pagehelper.Page;
 import lombok.extern.slf4j.Slf4j;
+import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.pojo.Result;
 import org.example.tliaswebmanagement.service.EmpService;
@@ -24,14 +25,11 @@ public class EmpController {
 
     /**
      * 分页查询
-     * @param page 页码
-     * @param pageSize 每页记录数
      */
     @GetMapping
-    public Result page(@RequestParam(defaultValue = "1") Integer page,
-                       @RequestParam(defaultValue = "10") Integer pageSize) {
-        log.info("查询员工信息, page={}, pageSize={}", page, pageSize);
-        PageResult pageResult = empService.page(page, pageSize);
+    public Result page(EmpQueryParam empQueryParam) {
+        log.info("查询请求参数： {}", empQueryParam);
+        PageResult pageResult = empService.page(empQueryParam);
         return Result.success(pageResult);
     }
 }

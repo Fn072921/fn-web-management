@@ -1,5 +1,6 @@
 package org.example.tliaswebmanagement.service;
 
+import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 
 /**
@@ -8,8 +9,6 @@ import org.example.tliaswebmanagement.pojo.PageResult;
 public interface EmpService {
     /**
      * 分页查询
-     * @param page 页码
-     * @param pageSize 每页记录数
      */
-    PageResult page(Integer page, Integer pageSize);
+    PageResult page(EmpQueryParam empQueryParam);
 }

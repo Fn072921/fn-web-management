@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.example.tliaswebmanagement.mapper.EmpMapper;
 import org.example.tliaswebmanagement.pojo.Emp;
+import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,12 +19,12 @@ public class EmpServiceImpl implements EmpService {
     private EmpMapper empMapper;
 
     @Override
-    public PageResult page(Integer page, Integer pageSize) {
+    public PageResult page(EmpQueryParam empQueryParam) {
         //1. 设置分页参数
-        PageHelper.startPage(page, pageSize);
+        PageHelper.startPage(empQueryParam.getPage(), empQueryParam.getPageSize());
 
         //2. 执行查询
-        List<Emp> empList = empMapper.list();
+        List<Emp> empList = empMapper.list(empQueryParam);
         Page<Emp> p = (Page<Emp>) empList;
 
         //3. 封装结果
