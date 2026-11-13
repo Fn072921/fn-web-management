@@ -2,15 +2,13 @@ package org.example.tliaswebmanagement.controller;
 
 import com.github.pagehelper.Page;
 import lombok.extern.slf4j.Slf4j;
+import org.example.tliaswebmanagement.pojo.Emp;
 import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.pojo.Result;
 import org.example.tliaswebmanagement.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 员工管理
@@ -31,5 +29,15 @@ public class EmpController {
         log.info("查询请求参数： {}", empQueryParam);
         PageResult pageResult = empService.page(empQueryParam);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 添加员工
+     */
+    @PostMapping
+    public Result save(@RequestBody Emp emp) {
+        log.info("请求参数： {}", emp);
+        empService.save(emp);
+        return Result.success();
     }
 }

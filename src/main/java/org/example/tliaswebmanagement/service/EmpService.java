@@ -1,5 +1,6 @@
 package org.example.tliaswebmanagement.service;
 
+import org.example.tliaswebmanagement.pojo.Emp;
 import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 
@@ -11,4 +12,9 @@ public interface EmpService {
      * 分页查询
      */
     PageResult page(EmpQueryParam empQueryParam);
+
+    /**
+     * 添加员工
+     */
+    void save(Emp emp);
 }
