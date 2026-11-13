@@ -11,6 +11,7 @@ import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
@@ -38,6 +39,7 @@ public class EmpServiceImpl implements EmpService {
         return new PageResult(p.getTotal(), p.getResult());
     }
 
+    @Transactional
     @Override
     public void save(Emp emp) {
         //1.补全基础属性
