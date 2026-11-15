@@ -68,6 +68,13 @@
             <artifactId>pagehelper-spring-boot-starter</artifactId>
             <version>1.4.7</version>
         </dependency>
+
+        <!--阿里云OSS依赖-->
+        <dependency>
+            <groupId>com.aliyun</groupId>
+            <artifactId>alibabacloud-oss-v2</artifactId>
+            <version>0.6.1</version>
+        </dependency>
     </dependencies>
 
     <build>

@@ -10,6 +10,8 @@ import org.example.tliaswebmanagement.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 员工管理
  */
@@ -38,6 +40,16 @@ public class EmpController {
     public Result save(@RequestBody Emp emp) {
         log.info("请求参数： {}", emp);
         empService.save(emp);
+        return Result.success();
+    }
+
+    /**
+     * 删除员工
+     */
+    @DeleteMapping
+    public Result delete(@RequestParam List<Integer> ids) {
+        log.info("批量删除员工: ids={}", ids);
+        empService.delete(ids);
         return Result.success();
     }
 }

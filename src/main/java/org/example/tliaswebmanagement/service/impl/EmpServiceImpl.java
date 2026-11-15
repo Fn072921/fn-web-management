@@ -56,4 +56,14 @@ public class EmpServiceImpl implements EmpService {
             empExprMapper.insertBatch(exprList);
         }
     }
+
+    @Transactional
+    @Override
+    public void delete(List<Integer> ids) {
+        //1. 根据ID批量删除员工基本信息
+        empMapper.deleteByIds(ids);
+
+        //2. 根据员工的ID批量删除员工的工作经历信息
+        empExprMapper.deleteByIds(ids);
+    }
 }

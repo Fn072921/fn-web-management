@@ -4,6 +4,8 @@ import org.example.tliaswebmanagement.pojo.Emp;
 import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
 
+import java.util.List;
+
 /**
  * 员工管理
  */
@@ -17,4 +19,9 @@ public interface EmpService {
      * 添加员工
      */
     void save(Emp emp);
+
+    /**
+     * 删除员工
+     */
+    void delete(List<Integer> ids);
 }
