@@ -66,4 +66,11 @@ public class EmpServiceImpl implements EmpService {
         //2. 根据员工的ID批量删除员工的工作经历信息
         empExprMapper.deleteByIds(ids);
     }
+
+    @Transactional
+    @Override
+    public Emp getInfo(Integer id) {
+        // 根据id回显员工基本信息
+        return empMapper.getById(id);
+    }
 }

@@ -31,4 +31,9 @@ public interface EmpMapper {
      * 删除员工
      */
     void deleteByIds(List<Integer> ids);
+
+    /**
+     * 根据ID查询
+     */
+    Emp getById(Integer id);
 }

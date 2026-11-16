@@ -52,4 +52,14 @@ public class EmpController {
         empService.delete(ids);
         return Result.success();
     }
+
+    /**
+     * 根据ID查询
+     */
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id) {
+        log.info("查询的员工ID: id={}", id);
+        Emp emp = empService.getInfo(id);
+        return Result.success(emp);
+    }
 }

@@ -1,7 +1,6 @@
 package org.example.tliaswebmanagement.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 import org.example.tliaswebmanagement.pojo.EmpExpr;
 
 import java.util.List;

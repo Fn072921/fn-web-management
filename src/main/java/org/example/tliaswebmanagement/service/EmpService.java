@@ -24,4 +24,9 @@ public interface EmpService {
      * 删除员工
      */
     void delete(List<Integer> ids);
+
+    /**
+     * 根据ID查询
+     */
+    Emp getInfo(Integer id);
 }
