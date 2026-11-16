@@ -36,4 +36,9 @@ public interface EmpMapper {
      * 根据ID查询
      */
     Emp getById(Integer id);
+
+    /**
+     * 修改员工
+     */
+    void updateById(Emp emp);
 }

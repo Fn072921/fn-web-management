@@ -29,4 +29,9 @@ public interface EmpService {
      * 根据ID查询
      */
     Emp getInfo(Integer id);
+
+    /**
+     * 修改员工
+     */
+    void update(Emp emp);
 }
