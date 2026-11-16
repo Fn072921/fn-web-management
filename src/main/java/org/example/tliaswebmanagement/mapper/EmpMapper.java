@@ -5,6 +5,7 @@ import org.example.tliaswebmanagement.pojo.Emp;
 import org.example.tliaswebmanagement.pojo.EmpQueryParam;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface EmpMapper {
@@ -41,4 +42,9 @@ public interface EmpMapper {
      * 修改员工
      */
     void updateById(Emp emp);
+
+    /**
+     * 统计各个职位的员工人数
+     */
+    List<Map<String, Object>> countEmpJobData();
 }
