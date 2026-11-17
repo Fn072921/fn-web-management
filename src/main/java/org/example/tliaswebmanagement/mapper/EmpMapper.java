@@ -52,4 +52,10 @@ public interface EmpMapper {
      * 统计员工性别信息
      */
     List<Map> countEmpGenderData();
+
+    /**
+     * 查询全部员工信息
+     */
+    @Select("select * from emp")
+    List<Emp> findAll();
 }

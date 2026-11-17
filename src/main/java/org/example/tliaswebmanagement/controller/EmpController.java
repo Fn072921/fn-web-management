@@ -2,10 +2,7 @@ package org.example.tliaswebmanagement.controller;
 
 import com.github.pagehelper.Page;
 import lombok.extern.slf4j.Slf4j;
-import org.example.tliaswebmanagement.pojo.Emp;
-import org.example.tliaswebmanagement.pojo.EmpQueryParam;
-import org.example.tliaswebmanagement.pojo.PageResult;
-import org.example.tliaswebmanagement.pojo.Result;
+import org.example.tliaswebmanagement.pojo.*;
 import org.example.tliaswebmanagement.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -71,5 +68,15 @@ public class EmpController {
         log.info("修改员工信息: emp={}", emp);
         empService.update(emp);
         return Result.success();
+    }
+
+    /**
+     * 查询全部员工信息
+     */
+    @GetMapping("/list")
+    public Result list() {
+        log.info("查询全部员工信息");
+        List<Emp> empList = empService.list();
+        return Result.success(empList);
     }
 }

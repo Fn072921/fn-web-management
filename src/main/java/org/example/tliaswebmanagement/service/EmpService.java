@@ -34,4 +34,9 @@ public interface EmpService {
      * 修改员工
      */
     void update(Emp emp);
+
+    /**
+     * 查询全部员工信息
+     */
+    List<Emp> list();
 }

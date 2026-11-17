@@ -7,6 +7,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    //处理自定义业务异常：班级下有学生不能删除
+    @ExceptionHandler(ClazzHasStudentsException.class)
+    public Result handleClazzHasStudentsException(ClazzHasStudentsException e) {
+        return Result.error(e.getMessage());
+    }
+
     //处理异常
     @ExceptionHandler
     public Result ex(Exception e) {
