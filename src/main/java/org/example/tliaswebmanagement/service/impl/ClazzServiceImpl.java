@@ -31,4 +31,9 @@ public class ClazzServiceImpl implements ClazzService {
         //3. 封装结果
         return new PageResult(p.getTotal(), p.getResult());
     }
+
+    @Override
+    public void delete(Integer id) {
+        clazzMapper.deleteById(id);
+    }
 }

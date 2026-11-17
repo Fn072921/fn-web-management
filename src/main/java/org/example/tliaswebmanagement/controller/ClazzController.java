@@ -6,9 +6,7 @@ import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.pojo.Result;
 import org.example.tliaswebmanagement.service.ClazzService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RequestMapping("/clazzs")
@@ -26,5 +24,15 @@ public class ClazzController {
         log.info("查询请求参数： {}", clazzQueryParam);
         PageResult pageResult = clazzService.page(clazzQueryParam);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 删除班级信息
+     */
+    @DeleteMapping("/id")
+    public Result delete(@PathVariable() Integer id){
+        log.info("删除班级信息：id={}", id);
+        clazzService.delete(id);
+        return Result.success();
     }
 }
