@@ -47,4 +47,9 @@ public interface EmpMapper {
      * 统计各个职位的员工人数
      */
     List<Map<String, Object>> countEmpJobData();
+
+    /**
+     * 统计员工性别信息
+     */
+    List<Map> countEmpGenderData();
 }

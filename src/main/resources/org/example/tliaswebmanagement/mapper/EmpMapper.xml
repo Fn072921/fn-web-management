@@ -98,4 +98,14 @@
         from emp group by job
         order by total
     </select>
+
+    <!--  统计员工性别信息  -->
+    <select id="countEmpGenderData" resultType="java.util.Map">
+        select
+            (case gender when 1 then '男性员工'
+                            when 2 then '女性员工' end) name,
+            count(*) value
+        from emp group by gender
+        order by value
+    </select>
 </mapper>
