@@ -8,6 +8,7 @@ import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface StudentMapper {
@@ -46,4 +47,10 @@ public interface StudentMapper {
      */
     @Update("update student set violation_count = violation_count + 1 , violation_score = violation_score + #{score} , update_time = now() where id = #{id}")
     void updateScore(Integer id, Integer score);
+
+    /**
+     * 统计每一个班级的人数
+     */
+    @Select("select c.name cname , count(s.id) scount from clazz c  left join student s on s.clazz_id = c.id group by c.name order by count(s.id) desc ")
+    List<Map<String, Object>> countStuClazzData();
 }

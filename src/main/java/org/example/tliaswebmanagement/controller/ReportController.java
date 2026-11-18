@@ -1,6 +1,7 @@
 package org.example.tliaswebmanagement.controller;
 
 import lombok.extern.slf4j.Slf4j;
+import org.example.tliaswebmanagement.pojo.ClazzOption;
 import org.example.tliaswebmanagement.pojo.JobOption;
 import org.example.tliaswebmanagement.pojo.Result;
 import org.example.tliaswebmanagement.service.ReportService;
@@ -39,5 +40,15 @@ public class ReportController {
         log.info("统计员工性别信息");
         List<Map> genderList = reportService.getEmpGenderData();
         return Result.success(genderList);
+    }
+
+    /**
+     * 统计每一个班级的人数
+     */
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData() {
+        log.info("统计每一个班级的人数");
+        ClazzOption studentClazzDataList = reportService.getStudentCountData();
+        return Result.success(studentClazzDataList);
     }
 }
