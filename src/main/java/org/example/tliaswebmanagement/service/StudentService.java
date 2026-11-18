@@ -3,10 +3,17 @@ package org.example.tliaswebmanagement.service;
 import org.example.tliaswebmanagement.pojo.PageResult;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 
+import java.util.List;
+
 public interface StudentService {
 
     /**
      * 学员列表数据的条件分页查询
      */
     PageResult page(StudentQueryParam studentQueryParam);
+
+    /**
+     * 批量删除学员信息
+     */
+    void deleteByIds(List<Integer> ids);
 }

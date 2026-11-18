@@ -4,6 +4,14 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.example.tliaswebmanagement.mapper.StudentMapper">
 
+    <!--  批量删除学员信息  -->
+    <delete id="deleteByIds">
+        delete from student where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
     <!--  学员列表数据的条件分页查询  -->
     <select id="list" resultType="org.example.tliaswebmanagement.pojo.Student">
         select

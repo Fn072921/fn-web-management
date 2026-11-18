@@ -3,8 +3,8 @@ package org.example.tliaswebmanagement.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.example.tliaswebmanagement.mapper.StudentMapper;
-import org.example.tliaswebmanagement.pojo.Clazz;
 import org.example.tliaswebmanagement.pojo.PageResult;
+import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 import org.example.tliaswebmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,10 +24,15 @@ public class StudentServiceImpl implements StudentService {
         PageHelper.startPage(studentQueryParam.getPage(), studentQueryParam.getPageSize());
 
         //2. 执行查询
-        List<Clazz> studentList = studentMapper.list(studentQueryParam);
-        Page<Clazz> p = (Page<Clazz>) studentList;
+        List<Student> studentList = studentMapper.list(studentQueryParam);
+        Page<Student> p = (Page<Student>) studentList;
 
         //3. 封装结果
         return new PageResult(p.getTotal(), p.getResult());
+    }
+
+    @Override
+    public void deleteByIds(List<Integer> ids) {
+        studentMapper.deleteByIds(ids);
     }
 }

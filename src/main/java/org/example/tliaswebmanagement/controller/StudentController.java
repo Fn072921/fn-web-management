@@ -7,9 +7,9 @@ import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 import org.example.tliaswebmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 /**
@@ -31,5 +31,15 @@ public class StudentController {
         log.info("查询请求参数： {}", studentQueryParam);
         PageResult pageResult = studentService.page(studentQueryParam);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 批量删除学员信息
+     */
+    @DeleteMapping("/{ids}")
+    public Result delete(@PathVariable List<Integer> ids) {
+        log.info("批量删除学员信息： ids={}", ids);
+        studentService.deleteByIds(ids);
+        return Result.success();
     }
 }
