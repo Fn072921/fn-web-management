@@ -72,4 +72,15 @@ public class StudentController {
         studentService.update(stu);
         return Result.success();
     }
+
+    /**
+     * 违纪处理
+     * 修改学员的数据信息
+     */
+    @PutMapping("/violation/{id}/{score}")
+    public Result updateScore(@PathVariable Integer id, @PathVariable Integer score) {
+        log.info("违纪处理:修改学员的数据信息: id={} score={}", id, score);
+        studentService.updateScore(id, score);
+        return Result.success();
+    }
 }

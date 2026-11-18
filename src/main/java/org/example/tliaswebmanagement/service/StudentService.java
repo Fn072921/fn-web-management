@@ -32,4 +32,10 @@ public interface StudentService {
      * 修改学员的数据信息
      */
     void update(Student stu);
+
+    /**
+     * 违纪处理
+     * 修改学员的数据信息
+     */
+    void updateScore(Integer id, Integer score);
 }

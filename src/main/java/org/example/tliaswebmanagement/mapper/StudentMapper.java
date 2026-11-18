@@ -3,6 +3,7 @@ package org.example.tliaswebmanagement.mapper;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 
@@ -38,4 +39,11 @@ public interface StudentMapper {
      * 修改学员的数据信息
      */
     void update(Student stu);
+
+    /**
+     * 违纪处理
+     * 修改学员的数据信息
+     */
+    @Update("update student set violation_count = violation_count + 1 , violation_score = violation_score + #{score} , update_time = now() where id = #{id}")
+    void updateScore(Integer id, Integer score);
 }

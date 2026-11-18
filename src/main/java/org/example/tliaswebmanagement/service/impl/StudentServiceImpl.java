@@ -57,4 +57,9 @@ public class StudentServiceImpl implements StudentService {
         stu.setUpdateTime(LocalDateTime.now());
         studentMapper.update(stu);
     }
+
+    @Override
+    public void updateScore(Integer id, Integer score) {
+        studentMapper.updateScore(id, score);
+    }
 }
