@@ -1,6 +1,7 @@
 package org.example.tliaswebmanagement.service;
 
 import org.example.tliaswebmanagement.pojo.PageResult;
+import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 
 import java.util.List;
@@ -16,4 +17,14 @@ public interface StudentService {
      * 批量删除学员信息
      */
     void deleteByIds(List<Integer> ids);
+
+    /**
+     * 添加学员信息
+     */
+    void add(Student stu);
+
+    /**
+     * 根据主键ID查询学员的信息
+     */
+    Student getInfo(Integer id);
 }

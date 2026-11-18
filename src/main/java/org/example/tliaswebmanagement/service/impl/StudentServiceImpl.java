@@ -10,6 +10,7 @@ import org.example.tliaswebmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -34,5 +35,19 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public void deleteByIds(List<Integer> ids) {
         studentMapper.deleteByIds(ids);
+    }
+
+    @Override
+    public void add(Student stu) {
+        //1.补全基础属性
+        stu.setCreateTime(LocalDateTime.now());
+        stu.setUpdateTime(LocalDateTime.now());
+        //2.保存员工基本信息
+        studentMapper.insert(stu);
+    }
+
+    @Override
+    public Student getInfo(Integer id) {
+        return studentMapper.findById(id);
     }
 }

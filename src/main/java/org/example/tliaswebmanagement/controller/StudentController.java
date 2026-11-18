@@ -42,4 +42,24 @@ public class StudentController {
         studentService.deleteByIds(ids);
         return Result.success();
     }
+
+    /**
+     * 添加学员信息
+     */
+    @PostMapping
+    public Result add(@RequestBody Student stu) {
+        log.info("添加学员信息： stu={}", stu);
+        studentService.add(stu);
+        return Result.success();
+    }
+
+    /**
+     * 根据主键ID查询学员的信息
+     */
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id) {
+        log.info("主键ID查询学员的信息： id={}", id);
+        Student student = studentService.getInfo(id);
+        return Result.success(student);
+    }
 }

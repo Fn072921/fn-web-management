@@ -1,6 +1,8 @@
 package org.example.tliaswebmanagement.mapper;
 
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import org.example.tliaswebmanagement.pojo.Student;
 import org.example.tliaswebmanagement.pojo.StudentQueryParam;
 
@@ -18,4 +20,17 @@ public interface StudentMapper {
      * 批量删除学员信息
      */
     void deleteByIds(List<Integer> ids);
+
+    /**
+     * 添加学员信息
+     */
+    @Insert("insert into student(name, no, gender, phone,id_card, is_college, address, degree, graduation_date,clazz_id, create_time, update_time) VALUES " +
+            "(#{name},#{no},#{gender},#{phone},#{idCard},#{isCollege},#{address},#{degree},#{graduationDate},#{clazzId},#{createTime},#{updateTime})")
+    void insert(Student stu);
+
+    /**
+     * 根据主键ID查询学员的信息
+     */
+    @Select("select * from student where id = #{id}")
+    Student findById(Integer id);
 }
