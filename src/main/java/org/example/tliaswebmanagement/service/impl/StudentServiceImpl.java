@@ -1,0 +1,33 @@
+package org.example.tliaswebmanagement.service.impl;
+
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import org.example.tliaswebmanagement.mapper.StudentMapper;
+import org.example.tliaswebmanagement.pojo.Clazz;
+import org.example.tliaswebmanagement.pojo.PageResult;
+import org.example.tliaswebmanagement.pojo.StudentQueryParam;
+import org.example.tliaswebmanagement.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StudentServiceImpl implements StudentService {
+
+    @Autowired
+    private StudentMapper studentMapper;
+
+    @Override
+    public PageResult page(StudentQueryParam studentQueryParam) {
+        //1. 设置分页参数
+        PageHelper.startPage(studentQueryParam.getPage(), studentQueryParam.getPageSize());
+
+        //2. 执行查询
+        List<Clazz> studentList = studentMapper.list(studentQueryParam);
+        Page<Clazz> p = (Page<Clazz>) studentList;
+
+        //3. 封装结果
+        return new PageResult(p.getTotal(), p.getResult());
+    }
+}
