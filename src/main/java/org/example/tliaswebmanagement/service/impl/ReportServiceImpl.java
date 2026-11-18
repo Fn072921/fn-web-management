@@ -46,4 +46,9 @@ public class ReportServiceImpl implements ReportService {
 
         return new ClazzOption(clazzList, dataList);
     }
+
+    @Override
+    public List<Map> getStudentDegreeData() {
+        return studentMapper.getStudentDegreeData();
+    }
 }

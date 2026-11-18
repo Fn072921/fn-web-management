@@ -51,4 +51,14 @@ public class ReportController {
         ClazzOption studentClazzDataList = reportService.getStudentCountData();
         return Result.success(studentClazzDataList);
     }
+
+    /**
+     * 统计学员的学历信息
+     */
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegreeData() {
+        log.info("统计学员的学历信息");
+        List<Map> degreeList = reportService.getStudentDegreeData();
+        return Result.success(degreeList);
+    }
 }
