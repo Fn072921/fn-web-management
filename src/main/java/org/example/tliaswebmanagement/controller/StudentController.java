@@ -62,4 +62,14 @@ public class StudentController {
         Student student = studentService.getInfo(id);
         return Result.success(student);
     }
+
+    /**
+     * 修改学员的数据信息
+     */
+    @PutMapping
+    public Result update(@RequestBody Student stu) {
+        log.info("修改学员的数据信息： stu={}", stu);
+        studentService.update(stu);
+        return Result.success();
+    }
 }

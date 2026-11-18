@@ -33,4 +33,9 @@ public interface StudentMapper {
      */
     @Select("select * from student where id = #{id}")
     Student findById(Integer id);
+
+    /**
+     * 修改学员的数据信息
+     */
+    void update(Student stu);
 }

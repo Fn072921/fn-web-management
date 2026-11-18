@@ -50,4 +50,11 @@ public class StudentServiceImpl implements StudentService {
     public Student getInfo(Integer id) {
         return studentMapper.findById(id);
     }
+
+    @Override
+    public void update(Student stu) {
+        //补全基础属性
+        stu.setUpdateTime(LocalDateTime.now());
+        studentMapper.update(stu);
+    }
 }

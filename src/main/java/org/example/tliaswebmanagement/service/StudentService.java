@@ -27,4 +27,9 @@ public interface StudentService {
      * 根据主键ID查询学员的信息
      */
     Student getInfo(Integer id);
+
+    /**
+     * 修改学员的数据信息
+     */
+    void update(Student stu);
 }
