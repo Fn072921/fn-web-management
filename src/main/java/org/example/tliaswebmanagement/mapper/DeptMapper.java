@@ -36,4 +36,10 @@ public interface DeptMapper {
      */
     @Update("update dept set update_time = #{updateTime}, name = #{name} where id = #{id}")
     void update(Dept dept);
+
+    /**
+     * 根据部门ID统计关联的员工人数
+     */
+    @Select("select count(*) from emp where dept_id = #{deptId}")
+    Integer countEmpByDeptId(Integer deptId);
 }

@@ -1,5 +1,6 @@
 package org.example.tliaswebmanagement.service.impl;
 
+import org.example.tliaswebmanagement.exception.ClazzHasStudentsException;
 import org.example.tliaswebmanagement.mapper.DeptMapper;
 import org.example.tliaswebmanagement.pojo.Dept;
 import org.example.tliaswebmanagement.service.DeptService;
@@ -22,6 +23,12 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public void deleteById(Integer id) {
+        //1. 校验该班级下是否关联有学生
+        Integer empCount = deptMapper.countEmpByDeptId(id);
+        if (empCount != null && empCount > 0) {
+            throw new ClazzHasStudentsException("对不起, 该部门下有员工, 不能直接删除");
+        }
+
         deptMapper.deleteById(id);
     }
 
