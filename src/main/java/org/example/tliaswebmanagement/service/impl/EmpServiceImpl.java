@@ -4,11 +4,9 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.example.tliaswebmanagement.mapper.EmpExprMapper;
 import org.example.tliaswebmanagement.mapper.EmpMapper;
-import org.example.tliaswebmanagement.pojo.Emp;
-import org.example.tliaswebmanagement.pojo.EmpExpr;
-import org.example.tliaswebmanagement.pojo.EmpQueryParam;
-import org.example.tliaswebmanagement.pojo.PageResult;
+import org.example.tliaswebmanagement.pojo.*;
 import org.example.tliaswebmanagement.service.EmpService;
+import org.example.tliaswebmanagement.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +14,9 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class EmpServiceImpl implements EmpService {
@@ -96,5 +96,21 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public List<Emp> list() {
         return empMapper.findAll();
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+        Emp empLogin = empMapper.getUsernameAndPassword(emp);
+        if(empLogin != null){
+            // 生成JWT令牌
+            Map<String, Object> dataMap = new HashMap<>();
+            dataMap.put("id", empLogin.getId());
+            dataMap.put("username", empLogin.getUsername());
+
+            String jwt = JwtUtils.generateToken(dataMap);
+            LoginInfo loginInfo = new LoginInfo(empLogin.getId(), empLogin.getUsername(), empLogin.getName(), jwt);
+            return loginInfo;
+        }
+        return null;
     }
 }

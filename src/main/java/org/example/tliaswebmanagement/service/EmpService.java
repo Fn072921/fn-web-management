@@ -2,6 +2,7 @@ package org.example.tliaswebmanagement.service;
 
 import org.example.tliaswebmanagement.pojo.Emp;
 import org.example.tliaswebmanagement.pojo.EmpQueryParam;
+import org.example.tliaswebmanagement.pojo.LoginInfo;
 import org.example.tliaswebmanagement.pojo.PageResult;
 
 import java.util.List;
@@ -39,4 +40,9 @@ public interface EmpService {
      * 查询全部员工信息
      */
     List<Emp> list();
+
+    /**
+     * 用于员工登录Tlias智能学习辅助系统
+     */
+    LoginInfo login(Emp emp);
 }
