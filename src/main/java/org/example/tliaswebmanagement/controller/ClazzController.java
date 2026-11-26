@@ -1,6 +1,7 @@
 package org.example.tliaswebmanagement.controller;
 
 import lombok.extern.slf4j.Slf4j;
+import org.example.tliaswebmanagement.anno.LogOperation;
 import org.example.tliaswebmanagement.pojo.Clazz;
 import org.example.tliaswebmanagement.pojo.ClazzQueryParam;
 import org.example.tliaswebmanagement.pojo.PageResult;
@@ -32,6 +33,7 @@ public class ClazzController {
     /**
      * 添加班级信息
      */
+    @LogOperation
     @PostMapping
     public Result add(@RequestBody Clazz clazz) {
         log.info("新增班级, clazz: {}" , clazz);
