@@ -6,6 +6,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.example.tliaswebmanagement.anno.LogOperation;
 import org.example.tliaswebmanagement.mapper.OperateLogMapper;
 import org.example.tliaswebmanagement.pojo.OperateLog;
+import org.example.tliaswebmanagement.util.CurrentHolder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -38,7 +39,7 @@ public class OperationLogAspect {
 
         // 构建日志对象
         OperateLog operateLog = new OperateLog();
-        operateLog.setOperateEmpId(getCurrentUserId()); // 需要实现 getCurrentUserId 方法
+        operateLog.setOperateEmpId(getCurrentUserId());
         operateLog.setOperateTime(LocalDateTime.now());
         operateLog.setClassName(joinPoint.getTarget().getClass().getName());
         operateLog.setMethodName(joinPoint.getSignature().getName());
@@ -54,6 +55,6 @@ public class OperationLogAspect {
     // 示例方法，获取当前用户ID
     private int getCurrentUserId() {
         // 这里应该根据实际情况从认证信息中获取当前登录用户的ID
-        return 1; // 示例返回值
+        return CurrentHolder.getCurrentId();
     }
 }

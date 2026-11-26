@@ -1,11 +1,13 @@
 package org.example.tliaswebmanagement.filter;
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.http.HttpStatus;
+import org.example.tliaswebmanagement.util.CurrentHolder;
 import org.example.tliaswebmanagement.util.JwtUtils;
 import org.springframework.util.StringUtils;
 
@@ -46,7 +48,11 @@ public class TokenFilter implements Filter {
 
         //5. 解析token，如果解析失败，返回错误结果（未登录）
         try {
-            JwtUtils.parseToken(jwt);
+            Claims claims = JwtUtils.parseToken(jwt);
+            Integer empId = Integer.valueOf(claims.get("id").toString());
+            //只有 static 修饰的方法（称为静态方法或类方法），才能不通过创建对象实例，而是直接通过“类名.方法名”的方式来调用
+            CurrentHolder.setCurrentLocal(empId);
+            log.info("token解析成功, 放行");
         } catch (Exception e) {
             e.printStackTrace();
             log.info("解析令牌失败, 返回错误结果");
@@ -58,6 +64,9 @@ public class TokenFilter implements Filter {
         //6. 放行
         log.info("令牌合法, 放行");
         chain.doFilter(request , response);
+
+        //7. 清空当前线程绑定的id
+        CurrentHolder.remove();
     }
 
 }
