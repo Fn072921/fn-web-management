@@ -27,7 +27,7 @@
                 gender = #{gender},
             </if>
             <if test="degree != null">
-                gender = #{degree},
+                degree = #{degree},
             </if>
             <if test="isCollege != null">
                 is_college = #{isCollege},
@@ -73,7 +73,7 @@
                 and s.degree = #{degree}
             </if>
             <if test="clazzId != null">
-                and s.clazzId = #{clazzId}
+                and s.clazz_id = #{clazzId}
             </if>
         </where>
         order by s.update_time desc

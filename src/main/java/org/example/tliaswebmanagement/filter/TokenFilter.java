@@ -35,6 +35,12 @@ public class TokenFilter implements Filter {
             return;
         }
 
+        //2.1 静态图片资源（上传后的头像等）无需令牌，直接放行
+        if (url.contains("/img/")) {
+            chain.doFilter(request, response);
+            return;
+        }
+
         //3. 获取请求头中的令牌（token）
         String jwt = request.getHeader("token");
 
